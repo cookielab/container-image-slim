@@ -7,7 +7,10 @@ on:
       - '**'
 
 env:
-  debian_version: trixie
+  # renovate: datasource=docker depName=debian versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$
+  debian_version: "13.8"
+  # change together with the major version of debian_version
+  debian_codename: trixie
 
 jobs:
   build:
@@ -101,14 +104,14 @@ jobs:
             cookielab/slim:${{ steps.get-version.outputs.major }}.${{ steps.get-version.outputs.minor }}.${{ steps.get-version.outputs.patch }}
             cookielab/slim:${{ steps.get-version.outputs.major }}.${{ steps.get-version.outputs.minor }}
             cookielab/slim:${{ steps.get-version.outputs.major }}
-            cookielab/slim:${{ env.debian_version }}
+            cookielab/slim:${{ env.debian_codename }}
             public.ecr.aws/cookielab/slim:${{ steps.get-version.outputs.version-without-v }}
             public.ecr.aws/cookielab/slim:${{ steps.get-version.outputs.major }}.${{ steps.get-version.outputs.minor }}.${{ steps.get-version.outputs.patch }}
             public.ecr.aws/cookielab/slim:${{ steps.get-version.outputs.major }}.${{ steps.get-version.outputs.minor }}
             public.ecr.aws/cookielab/slim:${{ steps.get-version.outputs.major }}
-            public.ecr.aws/cookielab/slim:${{ env.debian_version }}
+            public.ecr.aws/cookielab/slim:${{ env.debian_codename }}
             ghcr.io/${{ github.repository }}:${{ steps.get-version.outputs.version-without-v }}
             ghcr.io/${{ github.repository }}:${{ steps.get-version.outputs.major }}.${{ steps.get-version.outputs.minor }}.${{ steps.get-version.outputs.patch }}
             ghcr.io/${{ github.repository }}:${{ steps.get-version.outputs.major }}.${{ steps.get-version.outputs.minor }}
             ghcr.io/${{ github.repository }}:${{ steps.get-version.outputs.major }}
-            ghcr.io/${{ github.repository }}:${{ env.debian_version }}
+            ghcr.io/${{ github.repository }}:${{ env.debian_codename }}
