@@ -7,7 +7,7 @@ on:
       - '**'
 
 env:
-  debian_version: bookworm
+  debian_version: trixie
 
 jobs:
   build:
